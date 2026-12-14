@@ -1,0 +1,44 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "엑셀 자동화"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/youtube_search": {
+      "results": [
+        {
+          "title": "엑셀 자동화 입문",
+          "channel": "예시채널",
+          "views": 125000,
+          "published": "2026-09-01",
+          "url": "https://www.youtube.com/watch?v=abc"
+        }
+      ],
+      "cost": 20
+    }
+  },
+  "expect": {
+    "제목": "엑셀 자동화 입문",
+    "조회수": 125000
+  },
+  "expectedRows": [
+    {
+      "입력값": "엑셀 자동화",
+      "제목": "엑셀 자동화 입문",
+      "채널": "예시채널",
+      "조회수": 125000,
+      "게시": "2026-09-01",
+      "주소": "https://www.youtube.com/watch?v=abc",
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/youtube_search"
+  ],
+  "expectedFirstParams": {
+    "query": "엑셀 자동화",
+    "count": "20"
+  }
+}

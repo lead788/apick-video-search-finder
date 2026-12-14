@@ -1,0 +1,79 @@
+{
+  "id": "apick-video-search-finder",
+  "bin": "video-search-finder",
+  "title": "유튜브 영상 검색 리스트",
+  "description": "검색어로 유튜브 영상을 찾아 제목·채널·조회수·게시일 목록을 만듭니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "keyword"
+  },
+  "options": [
+    {
+      "name": "sort",
+      "help": "정렬(relevance·date·view_count)"
+    },
+    {
+      "name": "count",
+      "help": "개수",
+      "default": "20"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/youtube_search",
+      "params": {
+        "query": "{input}",
+        "sort": "{opt.sort}",
+        "count": "{opt.count}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "제목",
+      "path": [
+        "title"
+      ],
+      "fmt": "cut:60"
+    },
+    {
+      "name": "채널",
+      "path": [
+        "channel",
+        "channel_name",
+        "author"
+      ]
+    },
+    {
+      "name": "조회수",
+      "path": [
+        "views",
+        "view_count"
+      ],
+      "fmt": "num"
+    },
+    {
+      "name": "게시",
+      "path": [
+        "published",
+        "upload_date"
+      ]
+    },
+    {
+      "name": "주소",
+      "path": [
+        "url",
+        "link"
+      ]
+    }
+  ],
+  "rows": {
+    "path": [
+      "results",
+      "items",
+      "videos"
+    ]
+  }
+}
